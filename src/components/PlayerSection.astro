@@ -1,0 +1,23 @@
+---
+import PlayerCard from "./PlayerCard.astro";
+import "../styles/playerSection.css";
+
+interface Props {
+  title: string;
+  players: any[];
+  position: string;
+}
+
+const { title, players, position } = Astro.props;
+---
+
+<section class="player-section">
+  <div class="section-header">
+    <h2 class="section-title">{title}</h2>
+    <span class="player-count">{players.length} players</span>
+  </div>
+
+  <div class="players-grid">
+    {players.map((player) => <PlayerCard player={player} />)}
+  </div>
+</section>

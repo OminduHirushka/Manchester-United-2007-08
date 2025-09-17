@@ -2,6 +2,8 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Welcome from "../components/Welcome.astro";
 import "../styles/index.css";
+import PlayerSection from "../components/PlayerSection.astro";
+import { players } from "../data/manUnitedPlayers";
 
 const pageTitle =
   "Manchester United 2007/08 Squad - Premier League & Champions League Winners";
@@ -12,5 +14,31 @@ const pageDescription =
 <MainLayout title={pageTitle} description={pageDescription}>
   <div class="squad-container">
     <Welcome />
+
+    <div class="squad-content">
+      <PlayerSection
+        title="Goalkeepers"
+        players={players.goalkeepers}
+        position="goalkeeper"
+      />
+
+      <PlayerSection
+        title="Defenders"
+        players={players.defenders}
+        position="defender"
+      />
+
+      <PlayerSection
+        title="Midfielders"
+        players={players.midfielders}
+        position="midfielder"
+      />
+
+      <PlayerSection
+        title="Forwards"
+        players={players.forwards}
+        position="forward"
+      />
+    </div>
   </div>
 </MainLayout>

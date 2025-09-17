@@ -1,0 +1,124 @@
+---
+import "../styles/playerCard.css";
+
+interface Props {
+  player: {
+    id: string;
+    name: string;
+    position: string;
+    number: number;
+    age: number;
+    nationality: string;
+    height: string;
+    weight: string;
+    joined: string;
+    contract: string;
+    image: string;
+    description: string;
+    stats: any;
+  };
+}
+
+const { player } = Astro.props;
+---
+
+<article class="player-card">
+  <div class="card-header">
+    <div class="player-number">{player.number}</div>
+    <div class="player-info">
+      <h3 class="player-name">{player.name}</h3>
+      <p class="player-position">{player.position}</p>
+    </div>
+  </div>
+
+  <div class="card-image">
+    <div class="image-placeholder">
+      <div class="placeholder-icon">⚽</div>
+    </div>
+  </div>
+
+  <div class="card-content">
+    <div class="player-details">
+      <div class="detail-item">
+        <span class="detail-label">Age:</span>
+        <span class="detail-value">{player.age}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Nationality:</span>
+        <span class="detail-value">{player.nationality}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Height:</span>
+        <span class="detail-value">{player.height}</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Joined:</span>
+        <span class="detail-value">{player.joined}</span>
+      </div>
+    </div>
+
+    <p class="player-description">{player.description}</p>
+
+    <div class="player-stats-summary">
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-number"
+            >{
+              player.stats.league.appearances +
+                player.stats.championsLeague.appearances +
+                player.stats.faCup.appearances
+            }</span
+          >
+          <span class="stat-text">Apps</span>
+        </div>
+        {
+          player.position === "Goalkeeper" || player.position === "Defender" ? (
+            <div class="stat-item">
+              <span class="stat-number">
+                {player.stats.league.cleanSheets +
+                  player.stats.championsLeague.cleanSheets +
+                  player.stats.faCup.cleanSheets}
+              </span>
+              <span class="stat-text">Clean Sheets</span>
+            </div>
+          ) : (
+            <>
+              <div class="stat-item">
+                <span class="stat-number">
+                  {player.stats.league.goals +
+                    player.stats.championsLeague.goals +
+                    player.stats.faCup.goals}
+                </span>
+                <span class="stat-text">Goals</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">
+                  {player.stats.league.assists +
+                    player.stats.championsLeague.assists +
+                    player.stats.faCup.assists}
+                </span>
+                <span class="stat-text">Assists</span>
+              </div>
+            </>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <a href={`/player/${player.id}`} class="view-player-btn">
+        View Details
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>
