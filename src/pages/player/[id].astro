@@ -1,0 +1,36 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PlayerDetail from "../../components/PlayerDetail.astro";
+import { players } from "../../data/manUnitedPlayers.js";
+import "../../styles/player-detail.css";
+
+export async function getStaticPaths() {
+  const allPlayers = [
+    ...players.goalkeepers,
+    ...players.defenders,
+    ...players.midfielders,
+    ...players.forwards,
+  ];
+
+  return allPlayers.map((player) => ({
+    params: { id: player.id },
+    props: { player },
+  }));
+}
+
+const { player } = Astro.props;
+const pageTitle = `${player.name} - Manchester United Player`;
+const pageDescription = `Learn more about ${player.name}, ${player.position} for Manchester United. Stats, biography, and career information.`;
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <div class="player-detail-container">
+    <nav class="breadcrumb">
+      <a href="/" class="breadcrumb-link">Squad</a>
+      <span class="breadcrumb-separator">›</span>
+      <span class="breadcrumb-current">{player.name}</span>
+    </nav>
+
+    <PlayerDetail player={player} />
+  </div>
+</MainLayout>

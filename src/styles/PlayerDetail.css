@@ -1,0 +1,321 @@
+.player-detail {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.player-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+  background: var(--color-surface);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: var(--border-sm);
+}
+
+.player-image-section {
+  position: relative;
+}
+
+.player-image {
+  width: 200px;
+  height: 250px;
+  background: linear-gradient(135deg, #da020e 0%, #8b0000 100%);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder-icon {
+  font-size: 5rem;
+  opacity: 0.3;
+}
+
+.player-number-large {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: #ffe500;
+  color: #da020e;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+}
+
+.player-info-section {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.player-name-large {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.player-position-large {
+  font-size: var(--fs-xl);
+  color: #da020e;
+  margin: 0;
+  font-weight: 600;
+}
+
+.player-basic-info {
+  background: var(--color-background);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: var(--border-sm);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: var(--fs-sm);
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.player-content {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.player-description-section,
+.player-stats-section {
+  background: var(--color-surface);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: var(--border-sm);
+}
+
+.player-description-section h2,
+.player-stats-section h2 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  margin: 0 0 var(--space-lg) 0;
+  color: var(--color-text);
+  position: relative;
+}
+
+.player-description-section h2::after,
+.player-stats-section h2::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #da020e;
+  border-radius: var(--radius-full);
+}
+
+.player-description-text {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.competition-stats {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  border: var(--border-sm);
+}
+
+.competition-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin: 0 0 var(--space-md) 0;
+  color: #da020e;
+  text-align: center;
+  position: relative;
+}
+
+.competition-title::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: #da020e;
+  border-radius: var(--radius-full);
+}
+
+.total-stats {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, #da020e 0%, #8b0000 100%);
+  border-radius: var(--radius-lg);
+}
+
+.total-stats .competition-title {
+  color: white;
+}
+
+.total-stats .competition-title::after {
+  background: white;
+}
+
+.total-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-md);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #da020e 0%, #8b0000 100%);
+  color: white;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.stat-value {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.player-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.back-to-squad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: #da020e;
+  color: white;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  transition: var(--transition-all);
+}
+
+.back-to-squad-btn:hover {
+  background: #8b0000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(218, 2, 14, 0.3);
+}
+
+.back-to-squad-btn svg {
+  transition: var(--transition-transform);
+}
+
+.back-to-squad-btn:hover svg {
+  transform: translateX(-2px);
+}
+
+@media (max-width: 768px) {
+  .player-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-lg);
+  }
+
+  .player-image {
+    width: 150px;
+    height: 180px;
+    margin: 0 auto;
+  }
+
+  .player-number-large {
+    top: -10px;
+    right: -10px;
+    width: 50px;
+    height: 50px;
+    font-size: var(--fs-lg);
+  }
+
+  .player-name-large {
+    font-size: var(--fs-2xl);
+  }
+
+  .player-position-large {
+    font-size: var(--fs-lg);
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .player-header,
+  .player-description-section,
+  .player-stats-section {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
