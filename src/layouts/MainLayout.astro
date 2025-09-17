@@ -1,0 +1,66 @@
+---
+import MainHead from "./MainHead.astro";
+import "../styles/mainLayout.css";
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Manchester United 2007/08 Squad - Premier League & Champions League Winners",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <MainHead title={title} description={description} />
+  <body>
+    <header class="header">
+      <nav class="nav">
+        <div class="nav-container">
+          <a href="/" class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 100 100" class="logo-svg">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="45"
+                  fill="#DA020E"
+                  stroke="#FFE500"
+                  stroke-width="3"></circle>
+                <image
+                  href="/man-utd-logo.png"
+                  x="10"
+                  y="10"
+                  width="80"
+                  height="80"
+                />
+              </svg>
+            </div>
+            <span class="logo-text">Manchester United</span>
+          </a>
+          <div class="nav-links">
+            <a href="/" class="nav-link">Squad</a>
+            <a href="#about" class="nav-link">About</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <p>&copy; 2025 Omindu Hirushka. All rights reserved.</p>
+        <p>
+          Manchester United 2007/08 Squad - Premier League & Champions League
+          Winners
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
